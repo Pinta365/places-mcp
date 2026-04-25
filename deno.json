@@ -1,6 +1,6 @@
 {
   "tasks": {
-    "start": "deno run --allow-net=overpass-api.de,nominatim.openstreetmap.org main.ts",
+    "start": "deno run --allow-net=overpass-api.de,nominatim.openstreetmap.org,api.openchargemap.io --allow-env=OPENCHARGEMAP_API_KEY main.ts",
     "dev": "deno run --watch --allow-net main.ts",
     "check": "deno check main.ts",
     "test": "deno test"

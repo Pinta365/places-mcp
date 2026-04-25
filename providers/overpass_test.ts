@@ -1,5 +1,6 @@
 import { assert, assertEquals, assertRejects } from "@std/assert";
-import { haversineKm, OverpassProvider } from "./overpass.ts";
+import { haversineKm } from "./geo.ts";
+import { OverpassProvider } from "./overpass.ts";
 
 // haversineKm returns the great-circle (straight-line, "as the crow flies") distance between
 // two coordinates, NOT driving distance. The expected values below reflect that — e.g. Stockholm
@@ -92,9 +93,9 @@ Deno.test("OverpassProvider falls back to center coord for ways/relations", asyn
       radiusKm: 20,
     });
     assertEquals(places.length, 2);
-    assertEquals(places[0].osmType, "way");
+    assertEquals(places[0].externalId, "way:10");
     assertEquals(places[0].latitude, 55.9);
-    assertEquals(places[1].osmType, "relation");
+    assertEquals(places[1].externalId, "relation:11");
   } finally {
     m.restore();
   }
@@ -156,8 +157,7 @@ Deno.test("OverpassProvider sets identifying fields", async () => {
       category: "motorhome_stop",
       radiusKm: 20,
     });
-    assertEquals(places[0].osmType, "node");
-    assertEquals(places[0].osmId, 42);
+    assertEquals(places[0].externalId, "node:42");
     assertEquals(places[0].category, "motorhome_stop");
     assertEquals(places[0].provider, "openstreetmap-overpass");
   } finally {

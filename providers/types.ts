@@ -34,8 +34,7 @@ export const CATEGORY_TO_OSM_TAG: Record<PlaceCategory, { key: string; value: st
 
 export interface Place {
   provider: string;
-  osmType: "node" | "way" | "relation";
-  osmId: number;
+  externalId: string;
   category: PlaceCategory;
   name: string | null;
   latitude: number;

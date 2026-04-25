@@ -4,10 +4,23 @@ import { z } from "zod";
 
 import { OverpassProvider } from "./providers/overpass.ts";
 import { NominatimProvider } from "./providers/nominatim.ts";
+import { OpenChargeMapProvider } from "./providers/openchargemap.ts";
+import { MultiPlacesProvider } from "./providers/multi.ts";
 import { CachedLocationProvider, CachedPlacesProvider } from "./providers/cache.ts";
-import type { PlaceCategory } from "./providers/types.ts";
+import type { PlaceCategory, PlacesProvider } from "./providers/types.ts";
 
-const places = new CachedPlacesProvider(new OverpassProvider());
+const overpass = new OverpassProvider();
+const ocmKey = Deno.env.get("OPENCHARGEMAP_API_KEY");
+const routes: Partial<Record<PlaceCategory, PlacesProvider>> = {};
+if (ocmKey) {
+  routes.ev_charger = new OpenChargeMapProvider(ocmKey);
+} else {
+  console.error(
+    "[places-mcp] OPENCHARGEMAP_API_KEY not set — falling back to OpenStreetMap for ev_charger. " +
+      "Register at https://openchargemap.org/site/develop/api for materially better coverage.",
+  );
+}
+const places = new CachedPlacesProvider(new MultiPlacesProvider(overpass, routes));
 const locations = new CachedLocationProvider(new NominatimProvider());
 
 const server = new McpServer({
@@ -34,15 +47,16 @@ server.registerTool(
   "search_places",
   {
     title: "Search for nearby places",
-    description: "Search OpenStreetMap (via the Overpass API) for places near a coordinate. Results are " +
-      "sorted by distance from the search point (closest first). distanceKm is the straight-line " +
-      "great-circle distance, NOT driving distance — actual road distance is typically longer, " +
-      "sometimes much longer if there's water, mountains, or limited road access in between. " +
-      "Categories: 'motorhome_stop' (Swedish ställplats; short-stay motorhome parking with no " +
-      "actual camping allowed, distinct from a full campground), 'camping' (camp_site), 'hotel', 'motel', " +
-      "'dump_station' (sanitary_dump_station), 'drinking_water', 'fuel', 'ev_charger' " +
-      "(charging_station), 'supermarket', 'restaurant', 'toilets', 'shower'. Returns name, " +
-      "latitude, longitude, distanceKm, website, and phone for each match within the given radius.",
+    description: "Search for places near a coordinate. Most categories come from OpenStreetMap (via Overpass); " +
+      "'ev_charger' is served by OpenChargeMap when an API key is configured (much better coverage), " +
+      "otherwise it falls back to OpenStreetMap. Results are sorted by distance from the search point " +
+      "(closest first). distanceKm is the straight-line great-circle distance, NOT driving distance — " +
+      "actual road distance is typically longer, sometimes much longer if there's water, mountains, or " +
+      "limited road access in between. Categories: 'motorhome_stop' (Swedish ställplats; short-stay " +
+      "motorhome parking with no actual camping allowed, distinct from a full campground), 'camping' " +
+      "(camp_site), 'hotel', 'motel', 'dump_station' (sanitary_dump_station), 'drinking_water', 'fuel', " +
+      "'ev_charger', 'supermarket', 'restaurant', 'toilets', 'shower'. Returns name, latitude, longitude, " +
+      "distanceKm, website, and phone for each match within the given radius.",
     inputSchema: {
       latitude: z.number().min(-90).max(90).describe("Latitude in decimal degrees, WGS84"),
       longitude: z.number().min(-180).max(180).describe("Longitude in decimal degrees, WGS84"),
