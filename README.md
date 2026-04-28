@@ -32,7 +32,24 @@ The server speaks MCP over stdio, so nothing visible happens until an MCP client
 
 ### Claude Desktop / Claude Code
 
-Add to your MCP server config, Open Charge Map key is optional and adds better coverage for ev charging:
+Minimal config (no API key — `ev_charger` falls back to OpenStreetMap):
+
+```json
+{
+  "mcpServers": {
+    "places": {
+      "command": "deno",
+      "args": [
+        "run",
+        "--allow-net=overpass-api.de,nominatim.openstreetmap.org,api.openchargemap.io",
+        "/absolute/path/to/places-mcp/main.ts"
+      ]
+    }
+  }
+}
+```
+
+With OpenChargeMap (better `ev_charger` coverage — see below for getting a key):
 
 ```json
 {
@@ -84,7 +101,8 @@ usage policy.
 ## Permissions
 
 `deno task start` runs with `--allow-net` scoped to `overpass-api.de`, `nominatim.openstreetmap.org`, and `api.openchargemap.io`, and `--allow-env`
-scoped to `OPENCHARGEMAP_API_KEY`. No filesystem access is granted.
+scoped to `OPENCHARGEMAP_API_KEY`. The env flag is optional — without it, the server queries the permission state via
+`Deno.permissions.querySync` (which doesn't prompt) and silently falls back to OpenStreetMap for `ev_charger`. No filesystem access is granted.
 
 ## License
 

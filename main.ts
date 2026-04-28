@@ -9,15 +9,22 @@ import { MultiPlacesProvider } from "./providers/multi.ts";
 import { CachedLocationProvider, CachedPlacesProvider } from "./providers/cache.ts";
 import type { PlaceCategory, PlacesProvider } from "./providers/types.ts";
 
+function readOptionalEnv(name: string): string | undefined {
+  const status = Deno.permissions.querySync({ name: "env", variable: name });
+  if (status.state !== "granted") return undefined;
+  return Deno.env.get(name) || undefined;
+}
+
 const overpass = new OverpassProvider();
-const ocmKey = Deno.env.get("OPENCHARGEMAP_API_KEY");
+const ocmKey = readOptionalEnv("OPENCHARGEMAP_API_KEY");
 const routes: Partial<Record<PlaceCategory, PlacesProvider>> = {};
 if (ocmKey) {
   routes.ev_charger = new OpenChargeMapProvider(ocmKey);
 } else {
   console.error(
-    "[places-mcp] OPENCHARGEMAP_API_KEY not set — falling back to OpenStreetMap for ev_charger. " +
-      "Register at https://openchargemap.org/site/develop/api for materially better coverage.",
+    "[places-mcp] OpenChargeMap not active — falling back to OpenStreetMap for ev_charger. " +
+      "To enable: register at https://openchargemap.org/site/develop/api, then run with " +
+      "--allow-env=OPENCHARGEMAP_API_KEY and set the env var.",
   );
 }
 const places = new CachedPlacesProvider(new MultiPlacesProvider(overpass, routes));
