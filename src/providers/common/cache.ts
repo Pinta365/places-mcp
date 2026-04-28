@@ -1,4 +1,4 @@
-import type { LocationMatch, LocationProvider, Place, PlaceSearchQuery, PlacesProvider } from "./types.ts";
+import type { LocationMatch, LocationProvider, Place, PlaceSearchQuery, PlacesProvider } from "../../types.ts";
 
 const PLACES_TTL_MS = 60 * 60 * 1000;
 const LOCATION_TTL_MS = 24 * 60 * 60 * 1000;

@@ -1,7 +1,7 @@
-import type { LocationMatch, LocationProvider } from "./types.ts";
+import type { LocationMatch, LocationProvider } from "../../types.ts";
+import { USER_AGENT } from "../../version.ts";
 
 const NOMINATIM_ENDPOINT = "https://nominatim.openstreetmap.org/search";
-const USER_AGENT = "places-mcp/0.1.0 (https://github.com/anthropics/claude-code)";
 
 interface NominatimResult {
   osm_type?: string;

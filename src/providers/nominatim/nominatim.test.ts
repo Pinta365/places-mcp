@@ -1,5 +1,5 @@
 import { assert, assertEquals, assertRejects } from "@std/assert";
-import { NominatimProvider } from "./nominatim.ts";
+import { NominatimProvider } from "./index.ts";
 
 interface FetchCall {
   url: string;

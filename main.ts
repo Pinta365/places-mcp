@@ -2,12 +2,17 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 
-import { OverpassProvider } from "./providers/overpass.ts";
-import { NominatimProvider } from "./providers/nominatim.ts";
-import { OpenChargeMapProvider } from "./providers/openchargemap.ts";
-import { MultiPlacesProvider } from "./providers/multi.ts";
-import { CachedLocationProvider, CachedPlacesProvider } from "./providers/cache.ts";
-import type { PlaceCategory, PlacesProvider } from "./providers/types.ts";
+import {
+  CachedLocationProvider,
+  CachedPlacesProvider,
+  MultiPlacesProvider,
+  NominatimProvider,
+  OpenChargeMapProvider,
+  OverpassProvider,
+  type PlaceCategory,
+  type PlacesProvider,
+  VERSION,
+} from "./src/index.ts";
 
 function readOptionalEnv(name: string): string | undefined {
   const status = Deno.permissions.querySync({ name: "env", variable: name });
@@ -32,7 +37,7 @@ const locations = new CachedLocationProvider(new NominatimProvider());
 
 const server = new McpServer({
   name: "places-mcp",
-  version: "0.1.0",
+  version: VERSION,
 });
 
 const CATEGORY_VALUES = [

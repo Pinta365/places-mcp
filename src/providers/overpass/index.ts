@@ -1,9 +1,9 @@
-import { haversineKm, round2 } from "./geo.ts";
-import { CATEGORY_TO_OSM_TAG, type Place, type PlaceSearchQuery, type PlacesProvider } from "./types.ts";
+import { haversineKm, round2 } from "../common/geo.ts";
+import { CATEGORY_TO_OSM_TAG, type Place, type PlaceSearchQuery, type PlacesProvider } from "../../types.ts";
+import { USER_AGENT } from "../../version.ts";
 
 const OVERPASS_ENDPOINT = "https://overpass-api.de/api/interpreter";
 const OVERPASS_TIMEOUT_S = 25;
-const USER_AGENT = "places-mcp/0.1.0 (https://github.com/anthropics/claude-code)";
 
 interface OverpassElement {
   type: "node" | "way" | "relation";

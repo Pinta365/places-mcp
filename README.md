@@ -12,7 +12,8 @@ A Deno-based [Model Context Protocol](https://modelcontextprotocol.io) server th
   - `category` — one of:
     - **Accommodation:** `motorhome_stop` (Swedish _ställplats_, OSM `tourism=caravan_site` — short-stay motorhome parking, distinct from a full
       campground), `camping` (`tourism=camp_site`), `hotel`, `motel`
-    - **Caravan essentials:** `dump_station` (`amenity=sanitary_dump_station`), `drinking_water`, `fuel`, `ev_charger` (OpenChargeMap when `OPENCHARGEMAP_API_KEY` is set, otherwise OSM `amenity=charging_station`)
+    - **Caravan essentials:** `dump_station` (`amenity=sanitary_dump_station`), `drinking_water`, `fuel`, `ev_charger` (OpenChargeMap when
+      `OPENCHARGEMAP_API_KEY` is set, otherwise OSM `amenity=charging_station`)
     - **Daily needs:** `supermarket` (`shop=supermarket`), `restaurant`, `toilets`, `shower`
   - `radius_km` — search radius in km (default `20`, max `100`)
 
@@ -74,13 +75,14 @@ Restart the client; the `find_location` and `search_places` tools should appear.
 
 ## Providers
 
-| Source                                                              | Used for                              |
-| ------------------------------------------------------------------- | ------------------------------------- |
-| [OpenStreetMap Overpass](https://overpass-api.de)                   | All categories except `ev_charger`    |
-| [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org)      | `find_location` (geocoding)           |
-| [OpenChargeMap](https://openchargemap.org/site/develop/api)         | `ev_charger` (when API key is set)    |
+| Source                                                         | Used for                           |
+| -------------------------------------------------------------- | ---------------------------------- |
+| [OpenStreetMap Overpass](https://overpass-api.de)              | All categories except `ev_charger` |
+| [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org) | `find_location` (geocoding)        |
+| [OpenChargeMap](https://openchargemap.org/site/develop/api)    | `ev_charger` (when API key is set) |
 
-Each provider implements `PlacesProvider` from `providers/types.ts`. `MultiPlacesProvider` routes per category. To add another (Google Places, park4night, custom datasets, ...): write the provider and register it in `main.ts`.
+Each provider implements `PlacesProvider` from `providers/types.ts`. `MultiPlacesProvider` routes per category. To add another (Google Places,
+park4night, custom datasets, ...): write the provider and register it in `main.ts`.
 
 ### Getting an OpenChargeMap API key
 
@@ -101,8 +103,8 @@ usage policy.
 ## Permissions
 
 `deno task start` runs with `--allow-net` scoped to `overpass-api.de`, `nominatim.openstreetmap.org`, and `api.openchargemap.io`, and `--allow-env`
-scoped to `OPENCHARGEMAP_API_KEY`. The env flag is optional — without it, the server queries the permission state via
-`Deno.permissions.querySync` (which doesn't prompt) and silently falls back to OpenStreetMap for `ev_charger`. No filesystem access is granted.
+scoped to `OPENCHARGEMAP_API_KEY`. The env flag is optional — without it, the server queries the permission state via `Deno.permissions.querySync`
+(which doesn't prompt) and silently falls back to OpenStreetMap for `ev_charger`. No filesystem access is granted.
 
 ## License
 

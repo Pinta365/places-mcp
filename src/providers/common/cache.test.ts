@@ -1,6 +1,6 @@
 import { assertEquals, assertStrictEquals } from "@std/assert";
 import { CachedLocationProvider, CachedPlacesProvider, TtlCache } from "./cache.ts";
-import type { LocationMatch, LocationProvider, Place, PlaceSearchQuery, PlacesProvider } from "./types.ts";
+import type { LocationMatch, LocationProvider, Place, PlaceSearchQuery, PlacesProvider } from "../../types.ts";
 
 Deno.test("TtlCache returns undefined for missing key", () => {
   const cache = new TtlCache<string>();
@@ -22,18 +22,18 @@ Deno.test("TtlCache returns undefined after expiry", () => {
 class FakePlacesProvider implements PlacesProvider {
   readonly name = "fake-places";
   calls = 0;
-  async searchPlaces(_q: PlaceSearchQuery): Promise<Place[]> {
+  searchPlaces(_q: PlaceSearchQuery): Promise<Place[]> {
     this.calls++;
-    return [];
+    return Promise.resolve([]);
   }
 }
 
 class FakeLocationProvider implements LocationProvider {
   readonly name = "fake-locations";
   calls = 0;
-  async findLocation(_q: string, _c: number): Promise<LocationMatch[]> {
+  findLocation(_q: string, _c: number): Promise<LocationMatch[]> {
     this.calls++;
-    return [];
+    return Promise.resolve([]);
   }
 }
 

@@ -1,13 +1,8 @@
-import { haversineKm, round2 } from "./geo.ts";
-import {
-  type Coordinates,
-  type Place,
-  type PlaceSearchQuery,
-  type PlacesProvider,
-} from "./types.ts";
+import { haversineKm, round2 } from "../common/geo.ts";
+import { type Coordinates, type Place, type PlaceSearchQuery, type PlacesProvider } from "../../types.ts";
+import { USER_AGENT } from "../../version.ts";
 
 const OCM_ENDPOINT = "https://api.openchargemap.io/v3/poi";
-const USER_AGENT = "places-mcp/0.1.0 (https://github.com/anthropics/claude-code)";
 
 interface OcmAddressInfo {
   Title?: string;
@@ -99,4 +94,3 @@ export class OpenChargeMapProvider implements PlacesProvider {
     return places;
   }
 }
-

@@ -1,6 +1,6 @@
 import { assertEquals, assertStrictEquals } from "@std/assert";
-import { MultiPlacesProvider } from "./multi.ts";
-import type { Place, PlaceSearchQuery, PlacesProvider } from "./types.ts";
+import { MultiPlacesProvider } from "./index.ts";
+import type { Place, PlaceSearchQuery, PlacesProvider } from "../../types.ts";
 
 class StubProvider implements PlacesProvider {
   readonly name: string;
@@ -8,9 +8,9 @@ class StubProvider implements PlacesProvider {
   constructor(name: string) {
     this.name = name;
   }
-  async searchPlaces(query: PlaceSearchQuery): Promise<Place[]> {
+  searchPlaces(query: PlaceSearchQuery): Promise<Place[]> {
     this.calls.push(query);
-    return [];
+    return Promise.resolve([]);
   }
 }
 

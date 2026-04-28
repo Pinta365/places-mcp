@@ -1,6 +1,6 @@
 import { assert, assertEquals, assertRejects } from "@std/assert";
-import { haversineKm } from "./geo.ts";
-import { OverpassProvider } from "./overpass.ts";
+import { haversineKm } from "../common/geo.ts";
+import { OverpassProvider } from "./index.ts";
 
 // haversineKm returns the great-circle (straight-line, "as the crow flies") distance between
 // two coordinates, NOT driving distance. The expected values below reflect that — e.g. Stockholm

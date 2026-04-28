@@ -1,4 +1,4 @@
-import type { Coordinates } from "./types.ts";
+import type { Coordinates } from "../../types.ts";
 
 export function haversineKm(a: Coordinates, b: Coordinates): number {
   const R = 6371;

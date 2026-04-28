@@ -1,4 +1,4 @@
-import type { Place, PlaceCategory, PlaceSearchQuery, PlacesProvider } from "./types.ts";
+import type { Place, PlaceCategory, PlaceSearchQuery, PlacesProvider } from "../../types.ts";
 
 export class MultiPlacesProvider implements PlacesProvider {
   readonly name = "multi";

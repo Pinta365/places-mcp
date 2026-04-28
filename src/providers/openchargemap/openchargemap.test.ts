@@ -1,6 +1,6 @@
 import { assert, assertEquals, assertRejects, assertThrows } from "@std/assert";
-import { OpenChargeMapProvider } from "./openchargemap.ts";
-import type { PlaceSearchQuery } from "./types.ts";
+import { OpenChargeMapProvider } from "./index.ts";
+import type { PlaceSearchQuery } from "../../types.ts";
 
 interface FetchCall {
   url: string;
@@ -19,7 +19,12 @@ function mockFetch(response: unknown, status = 200): { calls: FetchCall[]; resto
       }),
     );
   };
-  return { calls, restore: () => { globalThis.fetch = original; } };
+  return {
+    calls,
+    restore: () => {
+      globalThis.fetch = original;
+    },
+  };
 }
 
 const center = { latitude: 55.91667, longitude: 14.28333 };
